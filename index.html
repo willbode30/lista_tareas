@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
     <title>Lista de Tareas</title>
 </head>
 <body>
     <h1>Lista de Tareas</h1>
+
+    <!-- formulario para agregar tareas --> 
+    <form id="form-tarea">
+        <input type="text" id="input-titulo" placeholder="Nueva tarea" required>
+        <button type="submit">Agregar</button>
+    </form>
+
+
+    <ul id="lista-tareas">
+        <!-- Las tareas se mostrarán aquí -->   
+    </ul>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>
