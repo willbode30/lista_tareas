@@ -1,4 +1,5 @@
 import { agregarTarea } from '../services/02-tareas.js';
+import { mostrarToast } from '../services/03-toast.js';
 import { mostrarTareas } from './01-listar.js';
 
 const form = document.getElementById('form-tarea');
@@ -15,8 +16,10 @@ export function iniciarAgregar() {
             await agregarTarea(titulo);
             input.value = '';
             await mostrarTareas();
+            mostrarToast("Tarea Agregada correctamente");
         }catch (error) {
             console.error('Error al agregar la tarea:', error);
+            mostrarToast("Error al Agregar la tarea", "error");
         }
     });
 }

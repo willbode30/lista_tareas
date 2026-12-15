@@ -1,4 +1,5 @@
 import { eliminarTarea } from "../services/02-tareas.js";
+import { mostrarToast } from "../services/03-toast.js";
 import { mostrarTareas } from "./01-listar.js";
 
 const contenedor = document.getElementById('lista-tareas');
@@ -14,8 +15,10 @@ export function inciarEliminar() {
         try {
             await eliminarTarea(id);
             await mostrarTareas();
+            mostrarToast("Tarea Eliminada Correctamente");
         } catch (error) {
             console.error('Error al eliminar la tarea:', error);
+            mostrarToast("Error al eliminar la tarea", "error");
         }
     });
 }
