@@ -1,93 +1,118 @@
 /*estilos para el bloque 1: pagina y titulo*/
 body {
-    font-family: system-ui, sans-serif;
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 0 16px;
-    background: #f4f6f8;
-    color: #222;
+  font-family: system-ui, sans-serif;
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 16px;
+  background: #f4f6f8;
+  color: #222;
 }
 
 h1 {
-    text-align: center;
+  text-align: center;
 }
 
 /*estilos para el bloque 2: formulario*/
 #form-tarea {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 #input-titulo {
-    flex: 1;
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
 /*estilos para el bloque 3: botones*/
 button {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
 }
 
 button:hover {
-    opacity: 0.85;
+  opacity: 0.85;
 }
 
-   /*el data-accion viene de modules/01-listar.js*/
-button[data-accion = "eliminar"] {
-    background: #dc2626;
+/*el data-accion viene de modules/01-listar.js*/
+button[data-accion="eliminar"] {
+  background: #dc2626;
 }
 
 /*estilos para el bloque 4: lista*/
 #lista-tareas {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 #lista-tareas li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: white;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 #lista-tareas span {
-    flex: 1;
+  flex: 1;
 }
 
 /*estilos para el bloque 5: mensajes(toast) */
 #toasts {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
 }
 
 .toast {
-    padding: 10px 16px;
-    border-radius: 6px;
-    color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  animation: toast-entrada 0.3s ease;
 }
 
 .toast-ok {
-    background: #16a34a;
+  background: #16a34a;
 }
 
 .toast-error {
-    background: #dc2626;
+  background: #dc2626;
+}
+
+.toast-salida {
+  animation: toast-salida 0.3s ease forwards;
+}
+
+@keyframes toast-entrada {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-salida {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
 }
