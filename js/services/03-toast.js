@@ -19,5 +19,5 @@ export function mostrarToast(mensaje, tipo="ok") {
     toast.addEventListener("click", () => cerrarToast(toast));
     caja.appendChild(toast)
 
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => cerrarToast(toast), 3000);
 }
